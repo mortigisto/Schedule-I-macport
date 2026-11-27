@@ -1,5 +1,15 @@
 # Schedule I — Mac port (unofficial)
 
+> **This is a fork** of [grovebit/Schedule-I-macport](https://github.com/grovebit/Schedule-I-macport), the original
+> port. It adds:
+>
+> - **Multiplayer with players on Steam's default branch** (`--main-branch-version`)
+> - **Cheaper god rays and SSAO by default**, for smoother frames
+> - **Display tips:** a resolution below the notch and no frame cap
+> - **A launcher app** ([`launcher-app/`](launcher-app/)) for players who don't use Terminal
+>
+> The text below is the original README, updated for these changes.
+
 I'm a huge fan of the game and have put quite a few hours into it. Unfortunately, I only own a Mac, and playing
 through emulation isn't a satisfying experience. I made this tool for everyone in the same position. Thanks to
 TVGS for creating such a great game.

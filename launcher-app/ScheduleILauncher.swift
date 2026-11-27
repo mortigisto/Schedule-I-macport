@@ -1,5 +1,5 @@
 // Schedule I Launcher: plays, sets up, updates and configures the native Mac port of Schedule I
-// (github.com/grovebit/Schedule-I-macport).
+// (github.com/mortigisto/Schedule-I-macport, a fork of grovebit/Schedule-I-macport).
 //
 // - Locations: the Windows game files, the port's folder and the built game app; checked on start, changeable in
 //   Settings. Anything missing turns the main window into a setup checklist.
@@ -12,7 +12,7 @@ import SwiftUI
 
 let appID = "3164500"
 let betaBranch = "alternate"
-let portRepository = "https://github.com/grovebit/Schedule-I-macport"
+let portRepository = "https://github.com/mortigisto/Schedule-I-macport"
 let steamCMDDownload = "https://steamcdn-a.akamaihd.net/client/installer/steamcmd_osx.tar.gz"
 let gameDomain = "com.TVGS.ScheduleI"
 let steamBundleID = "com.valvesoftware.steam"
@@ -160,7 +160,7 @@ final class Launcher: ObservableObject {
     var portFound: Bool { exists(portPath + "/build.sh") }
     var appFound: Bool { exists(appPath + "/Contents/Info.plist") }
 
-    // Options newer porting tools have (grovebit/Schedule-I-macport pull requests #1 and #2)
+    // Options newer porting tools have (the multiplayer version match and the cheaper effects)
     private func portSource(_ rel: String) -> String { (try? String(contentsOfFile: portPath + "/" + rel, encoding: .utf8)) ?? "" }
     var portHasVersionMatch: Bool { portSource("tools/py/build.py").contains("--main-branch-version") }
     var portHasFasterEffects: Bool { portSource("tools/csharp/MacPortRuntime/Runtime.cs").contains("MacPortFeatures") }
@@ -378,7 +378,7 @@ final class Launcher: ObservableObject {
         }
     }
 
-    // The porting tool (grovebit's Schedule-I-macport), fetched by the setup step when it's missing
+    // The porting tool (this Schedule-I-macport fork), fetched by the setup step when it's missing
     private func getPortingTool() async -> Bool {
         step = "Getting the porting tool…"
         try? FileManager.default.createDirectory(atPath: (portPath as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
@@ -821,7 +821,7 @@ struct SettingsView: View {
                 LocationRow(title: "Game download", path: model.gamePath, found: model.gameFound) {
                     model.choose("Choose the folder with “Schedule I_Data” in it", current: model.gamePath) { model.gamePath = $0 }
                 }
-                LocationRow(title: "Porting tool", note: "by grovebit, from GitHub", path: model.portPath, found: model.portFound) {
+                LocationRow(title: "Porting tool", note: "from GitHub", path: model.portPath, found: model.portFound) {
                     model.choose("Choose the Schedule-I-macport folder", current: model.portPath) { model.portPath = $0 }
                 }
                 LocationRow(title: "Game app", path: model.appPath, found: model.appFound) {
